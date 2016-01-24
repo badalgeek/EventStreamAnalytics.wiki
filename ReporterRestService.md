@@ -1,5 +1,8 @@
 Topics related to Rest Services.
 
+* **Load Time Weaving** - I am explaining the concept with an Spring boot example, however, it can be generalize for other cases also. 
+    When we write a spring boot application, it instantiates all beans of type CommandLineRunner. Let's look at an example :
+
 public class Application {
 
 	@Bean
@@ -22,3 +25,5 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 }
+
+Here, init method arguments will be instantiated before spring application starts. Now, both the arguments passed in the init function, AccountRepository and BookmarkRepository, are interfaces. But we are using the objects like a normal class. That is because, spring creates proxy classes for the repositories and initialize their beans. This concept is known as Load Time weaving. Other points of interest are Compile Team weaving and Runtime Weaving.
